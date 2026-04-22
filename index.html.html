@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Junlin (Matthew) Liao — CS Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0c0c0e;
+      --surface: #141417;
+      --border: #222228;
+      --text: #e8e8ec;
+      --muted: #7a7a8a;
+      --accent: #7effc4;
+      --accent2: #4f8dff;
+      --serif: 'DM Serif Display', Georgia, serif;
+      --mono: 'DM Mono', 'Courier New', monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--mono);
+      font-weight: 300;
+      font-size: 15px;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.5;
+    }
+
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.25rem 4rem;
+      backdrop-filter: blur(16px);
+      background: rgba(12,12,14,0.75);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo {
+      font-family: var(--serif);
+      font-size: 1.1rem;
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--accent); }
+
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 8rem 4rem 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-glow {
+      position: absolute;
+      width: 700px; height: 700px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(126,255,196,0.06) 0%, transparent 70%);
+      top: -200px; right: -100px;
+      pointer-events: none;
+    }
+    .hero-tag {
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      animation: fadeUp 0.6s ease 0.2s forwards;
+    }
+    .hero h1 {
+      font-family: var(--serif);
+      font-size: clamp(3.2rem, 7vw, 6.5rem);
+      line-height: 1.05;
+      letter-spacing: -0.01em;
+      max-width: 900px;
+      opacity: 0;
+      animation: fadeUp 0.7s ease 0.4s forwards;
+    }
+    .hero h1 em { font-style: italic; color: var(--accent); }
+    .hero-sub {
+      margin-top: 2rem;
+      color: var(--muted);
+      font-size: 0.92rem;
+      max-width: 500px;
+      line-height: 1.9;
+      opacity: 0;
+      animation: fadeUp 0.7s ease 0.6s forwards;
+    }
+    .hero-cta {
+      margin-top: 3rem;
+      display: flex;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+      opacity: 0;
+      animation: fadeUp 0.7s ease 0.8s forwards;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1.75rem;
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border-radius: 4px;
+      transition: all 0.2s;
+      cursor: pointer;
+      border: none;
+    }
+    .btn-primary { background: var(--accent); color: #0c0c0e; font-weight: 500; }
+    .btn-primary:hover { background: #a3ffe0; transform: translateY(-2px); }
+    .btn-ghost { background: transparent; color: var(--text); border: 1px solid var(--border); }
+    .btn-ghost:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+
+    section { padding: 6rem 4rem; }
+    .section-label {
+      font-size: 0.7rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 3rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    .section-label::after {
+      content: '';
+      flex: 1;
+      max-width: 60px;
+      height: 1px;
+      background: var(--accent);
+      opacity: 0.4;
+    }
+
+    #skills {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .skill-cell { background: var(--surface); padding: 1.5rem; transition: background 0.2s; }
+    .skill-cell:hover { background: #1a1a20; }
+    .skill-category {
+      font-size: 0.68rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--accent2);
+      margin-bottom: 0.75rem;
+    }
+    .skill-list { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .tag {
+      background: rgba(126,255,196,0.07);
+      border: 1px solid rgba(126,255,196,0.2);
+      color: var(--text);
+      padding: 0.2rem 0.6rem;
+      border-radius: 3px;
+      font-size: 0.75rem;
+    }
+
+    .research-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 2.5rem;
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.25s;
+    }
+    .research-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--accent2), var(--accent));
+    }
+    .research-card:hover { border-color: rgba(79,141,255,0.4); }
+    .research-title { font-family: var(--serif); font-size: 1.5rem; margin-bottom: 0.5rem; }
+    .research-org { color: var(--accent2); font-size: 0.8rem; letter-spacing: 0.08em; margin-bottom: 1.25rem; }
+    .research-bullets { list-style: none; }
+    .research-bullets li {
+      color: var(--muted);
+      font-size: 0.85rem;
+      line-height: 1.85;
+      padding-left: 1.2rem;
+      position: relative;
+      margin-bottom: 0.35rem;
+    }
+    .research-bullets li::before { content: '→'; position: absolute; left: 0; color: var(--accent2); font-size: 0.75rem; }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 1.5rem;
+    }
+    .project-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 2rem;
+      transition: border-color 0.25s, transform 0.25s;
+      position: relative;
+      overflow: hidden;
+    }
+    .project-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      opacity: 0;
+      transition: opacity 0.25s;
+    }
+    .project-card:hover { border-color: rgba(126,255,196,0.3); transform: translateY(-4px); }
+    .project-card:hover::before { opacity: 1; }
+    .project-number { font-size: 0.65rem; letter-spacing: 0.2em; color: var(--muted); margin-bottom: 1rem; }
+    .project-title { font-family: var(--serif); font-size: 1.3rem; margin-bottom: 0.75rem; line-height: 1.3; }
+    .project-desc { color: var(--muted); font-size: 0.85rem; line-height: 1.8; margin-bottom: 1.25rem; }
+    .project-bullets { list-style: none; margin-bottom: 1.5rem; }
+    .project-bullets li {
+      color: var(--muted);
+      font-size: 0.82rem;
+      line-height: 1.8;
+      padding-left: 1.2rem;
+      position: relative;
+      margin-bottom: 0.25rem;
+    }
+    .project-bullets li::before { content: '→'; position: absolute; left: 0; color: var(--accent); font-size: 0.72rem; }
+    .project-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+
+    .experience-list { display: flex; flex-direction: column; }
+    .exp-item {
+      display: grid;
+      grid-template-columns: 180px 1fr;
+      gap: 2rem;
+      padding: 2.5rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .exp-item:first-child { border-top: 1px solid var(--border); }
+    .exp-date { color: var(--muted); font-size: 0.78rem; padding-top: 0.2rem; letter-spacing: 0.05em; }
+    .exp-role { font-family: var(--serif); font-size: 1.15rem; margin-bottom: 0.25rem; }
+    .exp-company { color: var(--accent); font-size: 0.82rem; margin-bottom: 0.75rem; letter-spacing: 0.05em; }
+    .exp-desc { list-style: none; }
+    .exp-desc li {
+      color: var(--muted);
+      font-size: 0.85rem;
+      line-height: 1.85;
+      margin-bottom: 0.35rem;
+      padding-left: 1.2rem;
+      position: relative;
+    }
+    .exp-desc li::before { content: '→'; position: absolute; left: 0; color: var(--accent); font-size: 0.75rem; }
+
+    footer {
+      padding: 3rem 4rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .footer-left { font-family: var(--serif); font-size: 1.1rem; color: var(--accent); }
+    .footer-links { display: flex; gap: 2rem; }
+    .footer-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.78rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .footer-links a:hover { color: var(--text); }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    @media (max-width: 768px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { display: none; }
+      .hero, section { padding-left: 1.5rem; padding-right: 1.5rem; }
+      .exp-item { grid-template-columns: 1fr; gap: 0.5rem; }
+      footer { padding: 2rem 1.5rem; flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="#" class="nav-logo">Matthew Liao</a>
+    <ul class="nav-links">
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#research">Research</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <section class="hero" id="home">
+    <div class="hero-glow"></div>
+    <p class="hero-tag">CS Student · Hofstra University · GPA 4.0</p>
+    <h1>Building at the<br>edge of <em>AI</em><br>and systems.</h1>
+    <p class="hero-sub">
+      I'm Matthew Liao, a Computer Science student researching edge–cloud AI inference
+      pipelines, building games, and teaching mathematics. Actively seeking internships
+      in software engineering and AI.
+    </p>
+    <div class="hero-cta">
+      <a href="#research" class="btn btn-primary">View My Work</a>
+      <a href="#contact" class="btn btn-ghost">Get in Touch</a>
+    </div>
+  </section>
+
+  <section id="skills">
+    <p class="section-label reveal">Skills &amp; Stack</p>
+    <div class="skills-grid reveal">
+      <div class="skill-cell">
+        <div class="skill-category">Languages</div>
+        <div class="skill-list">
+          <span class="tag">Python</span>
+          <span class="tag">Java</span>
+          <span class="tag">C++</span>
+          <span class="tag">Lua</span>
+          <span class="tag">Assembly</span>
+        </div>
+      </div>
+      <div class="skill-cell">
+        <div class="skill-category">AI / ML</div>
+        <div class="skill-list">
+          <span class="tag">CNN</span>
+          <span class="tag">Inference Pipelines</span>
+          <span class="tag">Edge-Cloud AI</span>
+          <span class="tag">Object Detection</span>
+        </div>
+      </div>
+      <div class="skill-cell">
+        <div class="skill-category">CS Fundamentals</div>
+        <div class="skill-list">
+          <span class="tag">Data Structures</span>
+          <span class="tag">Algorithms</span>
+          <span class="tag">OOP</span>
+          <span class="tag">Problem Decomposition</span>
+        </div>
+      </div>
+      <div class="skill-cell">
+        <div class="skill-category">Tools & Platforms</div>
+        <div class="skill-list">
+          <span class="tag">JUnit</span>
+          <span class="tag">Blender</span>
+          <span class="tag">Roblox Studio</span>
+          <span class="tag">Microsoft Office</span>
+        </div>
+      </div>
+      <div class="skill-cell">
+        <div class="skill-category">Mathematics</div>
+        <div class="skill-list">
+          <span class="tag">Calculus III</span>
+          <span class="tag">Multivariable Calc</span>
+          <span class="tag">Linear Algebra</span>
+        </div>
+      </div>
+      <div class="skill-cell">
+        <div class="skill-category">Other</div>
+        <div class="skill-list">
+          <span class="tag">Mandarin</span>
+          <span class="tag">3D Modelling</span>
+          <span class="tag">Photography</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="research" style="background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
+    <p class="section-label reveal">Research</p>
+    <div class="research-card reveal">
+      <h3 class="research-title">AI Assistant for the Blind</h3>
+      <div class="research-org">Hofstra University &nbsp;·&nbsp; February 2026 – Present</div>
+      <ul class="research-bullets">
+        <li>Developing a hybrid AI inference pipeline combining local CNN-based object detection with cascaded cloud-based models for low-confidence predictions.</li>
+        <li>Exploring edge–cloud architectures to balance latency, accuracy, and computational constraints in real-world assistive contexts.</li>
+        <li>Analyzing systems such as EdgeBoost to understand multi-model coordination and confidence-based decision thresholds.</li>
+        <li>Contributing to the design of model integration, inference pipelines, and dynamic switching between local and remote processing.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="projects">
+    <p class="section-label reveal">Projects</p>
+    <div class="projects-grid">
+
+      <div class="project-card reveal">
+        <div class="project-number">01 / Academic</div>
+        <h3 class="project-title">Threat Intelligence &amp; IOC Analysis</h3>
+        <p class="project-desc">Professor-guided cybersecurity project focused on processing and validating Indicators of Compromise data from structured log files.</p>
+        <ul class="project-bullets">
+          <li>Implemented logic to parse and analyze IOC data from structured CSV logs.</li>
+          <li>Debugged with JUnit and targeted test cases to isolate and resolve errors.</li>
+          <li>Identified edge cases and refined logic through iterative, hypothesis-driven testing.</li>
+          <li>Validated correctness by comparing outputs against expected behaviors and structured datasets.</li>
+        </ul>
+        <div class="project-tags">
+          <span class="tag">Java</span>
+          <span class="tag">JUnit</span>
+          <span class="tag">CSV Parsing</span>
+          <span class="tag">Cybersecurity</span>
+        </div>
+      </div>
+
+      <div class="project-card reveal">
+        <div class="project-number">02 / Independent</div>
+        <h3 class="project-title">3D Game Development (Roblox)</h3>
+        <p class="project-desc">Designed and shipped custom 3D game assets and in-game systems on the Roblox platform, working with clients from brief to production delivery.</p>
+        <ul class="project-bullets">
+          <li>Designed custom 3D assets in Blender and integrated them via Lua scripting.</li>
+          <li>Implemented and tested in-game behaviors for reliable player interactions.</li>
+          <li>Collaborated with clients to translate evolving requirements into technical solutions.</li>
+          <li>Delivered production-ready assets meeting both functional and visual specifications.</li>
+        </ul>
+        <div class="project-tags">
+          <span class="tag">Lua</span>
+          <span class="tag">Blender</span>
+          <span class="tag">Roblox Studio</span>
+          <span class="tag">3D Modelling</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="experience" style="background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
+    <p class="section-label reveal">Experience &amp; Education</p>
+    <div class="experience-list">
+
+      <div class="exp-item reveal">
+        <div class="exp-date">Jan 2026 – Present</div>
+        <div>
+          <div class="exp-role">UTP Mathematics Tutor</div>
+          <div class="exp-company">Hofstra University</div>
+          <ul class="exp-desc">
+            <li>Provide one-on-one tutoring for college-level mathematics through Calculus III.</li>
+            <li>Analyze student problem-solving approaches to identify conceptual gaps and improve understanding.</li>
+            <li>Guide students through structured problem decomposition to strengthen accuracy and independent reasoning.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="exp-item reveal">
+        <div class="exp-date">Jan – May 2026</div>
+        <div>
+          <div class="exp-role">Peer Teacher — Calculus III</div>
+          <div class="exp-company">Hofstra University</div>
+          <ul class="exp-desc">
+            <li>Led office hours on multivariable calculus, breaking down complex topics into incremental steps.</li>
+            <li>Collaborated with professor to align explanations with course objectives and improve instruction clarity.</li>
+            <li>Supported students in developing systematic approaches to higher-level mathematical problems.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="exp-item reveal">
+        <div class="exp-date">2024 – May 2028</div>
+        <div>
+          <div class="exp-role">B.S. Computer Science</div>
+          <div class="exp-company">Hofstra University &nbsp;·&nbsp; GPA: 4.0</div>
+          <ul class="exp-desc">
+            <li>Provost's List · Presidential Scholarship recipient.</li>
+            <li>Relevant coursework: Data Structures & Algorithms, Object-Oriented Programming, Problem Decomposition.</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="contact">
+    <p class="section-label reveal">Contact</p>
+    <div class="reveal" style="max-width: 560px;">
+      <h2 style="font-family: var(--serif); font-size: 2.5rem; line-height: 1.15; margin-bottom: 1.25rem;">
+        Open to<br><em style="color: var(--accent);">internships</em><br>&amp; opportunities.
+      </h2>
+      <p style="color: var(--muted); font-size: 0.9rem; line-height: 1.9; margin-bottom: 2.5rem;">
+        Sophomore CS student with a 4.0 GPA, active AI research experience, and a drive to build
+        things that matter. If you're hiring or want to connect, I'd love to hear from you.
+      </p>
+      <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+        <a href="mailto:secondaryML60@gmail.com" class="btn btn-primary">Say Hello →</a>
+        <a href="https://linkedin.com/in/" class="btn btn-ghost" target="_blank">LinkedIn</a>
+      </div>
+      <p style="margin-top: 1.5rem; color: var(--muted); font-size: 0.78rem;">
+        📍 Plainview, NY &nbsp;·&nbsp; (646) 327-3580
+      </p>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-left">Junlin (Matthew) Liao</div>
+    <div class="footer-links">
+      <a href="https://linkedin.com/in/">LinkedIn</a>
+      <a href="mailto:secondaryML60@gmail.com">Email</a>
+    </div>
+  </footer>
+
+  <script>
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach((e, i) => {
+        if (e.isIntersecting) {
+          setTimeout(() => e.target.classList.add('visible'), i * 80);
+          observer.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    reveals.forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
